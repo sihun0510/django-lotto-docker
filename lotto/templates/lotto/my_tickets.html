@@ -1,0 +1,29 @@
+{% extends 'lotto/base.html' %}
+{% block content %}
+<h2>내 티켓</h2>
+{% if latest_draw %}
+<p>현재 기준 회차: {{ latest_draw.round }}회차 / 당첨 번호:
+    {{ latest_draw.n1 }}, {{ latest_draw.n2 }}, {{ latest_draw.n3 }},
+    {{ latest_draw.n4 }}, {{ latest_draw.n5 }}, {{ latest_draw.n6 }}
+</p>
+{% endif %}
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>번호</th>
+        <th>자동/수동</th>
+        <th>회차</th>
+        <th>일치 개수</th>
+    </tr>
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.n1 }}, {{ t.n2 }}, {{ t.n3 }}, {{ t.n4 }}, {{ t.n5 }}, {{ t.n6 }}</td>
+        <td>{% if t.is_auto %}자동{% else %}수동{% endif %}</td>
+        <td>{% if t.draw %}{{ t.draw.round }}{% endif %}</td>
+        <td>{{ t.match_count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

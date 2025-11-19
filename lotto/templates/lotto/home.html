@@ -1,0 +1,11 @@
+{% extends 'lotto/base.html' %}
+{% block content %}
+<h2>홈</h2>
+{% if latest_draw %}
+    <p>최근 회차: {{ latest_draw.round }}회차</p>
+    <p>당첨 번호: {{ latest_draw.n1 }}, {{ latest_draw.n2 }}, {{ latest_draw.n3 }},
+        {{ latest_draw.n4 }}, {{ latest_draw.n5 }}, {{ latest_draw.n6 }}</p>
+{% else %}
+    <p>아직 추첨된 회차가 없습니다.</p>
+{% endif %}
+{% endblock %}

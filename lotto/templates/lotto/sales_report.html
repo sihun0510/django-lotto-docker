@@ -1,0 +1,17 @@
+{% extends 'lotto/base.html' %}
+{% block content %}
+<h2>판매 실적 (관리자 전용)</h2>
+
+<table border="1">
+    <tr>
+        <th>회차</th>
+        <th>판매 티켓 수</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+        <td>{{ row.draw.round }}</td>
+        <td>{{ row.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

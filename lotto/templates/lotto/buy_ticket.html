@@ -1,0 +1,22 @@
+{% extends 'lotto/base.html' %}
+{% block content %}
+<h2>로또 구매</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label>
+        <input type="radio" name="mode" value="auto" checked> 자동
+    </label>
+    <label>
+        <input type="radio" name="mode" value="manual"> 수동
+    </label>
+
+    <div id="manual-form">
+        {{ form.as_p }}
+    </div>
+
+    <button type="submit">구매</button>
+</form>
+
+<p>수동 모드는 번호 6개를 직접 입력해야 합니다.</p>
+{% endblock %}

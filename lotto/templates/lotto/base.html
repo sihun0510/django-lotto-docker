@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로또 사이트</title>
+</head>
+<body>
+    <h1>로또 사이트</h1>
+    <nav>
+        <a href="{% url 'lotto:home' %}">홈</a> |
+        {% if user.is_authenticated %}
+            <a href="{% url 'lotto:buy_ticket' %}">로또 구매</a> |
+            <a href="{% url 'lotto:my_tickets' %}">내 티켓</a> |
+            {% if user.is_staff %}
+                <a href="{% url 'lotto:create_draw' %}">추첨</a> |
+                <a href="{% url 'lotto:sales_report' %}">판매 실적</a> |
+            {% endif %}
+            <a href="/admin/logout/">로그아웃</a>
+        {% else %}
+            <a href="/admin/login/">관리자/사용자 로그인</a>
+        {% endif %}
+    </nav>
+    <hr>
+    {% if messages %}
+        <ul>
+        {% for m in messages %}
+            <li>{{ m }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</body>
+</html>
